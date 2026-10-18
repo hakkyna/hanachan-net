@@ -132,47 +132,94 @@ a:hover { opacity: .72; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 80px 1.4rem 3rem;
-
-  /* 背景写真（images/hero-bg.jpg） */
-  background-image: url('images/hero-bg-new.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed; /* パーラックス効果 */
+  padding: 90px 1.4rem 3.5rem;
+  overflow: hidden;
+  isolation: isolate;
 
   /* 写真がない場合はこの色が表示されます */
-  background-color: #8b2244;
+  background-color: #f2f8ef;
 }
 
-/* 写真の上に乗せる暗いグラデーション */
-.hero-overlay {
+/* 背景写真（images/hero-bg.jpg）は2枚重ね
+   ::before … 写真の後ろの明るい背景（すき間埋め）
+   ::after  … 人物をくっきり左側に表示（腰から下はカット） */
+.hero::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(160deg, rgba(40,130,80,.52) 0%, rgba(15,90,50,.45) 100%);
+  inset: -40px;
+  z-index: -2;
+  /* 写真の後ろは写真の色に合わせた無地（上は空の青→下は田んぼの黄緑）。ぼかしは使わない */
+  background: linear-gradient(180deg,
+    #a9cbe6 0%,
+    #c9dfee 38%,
+    #b7d58c 52%,
+    #94c25e 75%,
+    #82b54c 100%);
 }
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(50% + 30px);       /* 縦方向は中央（上のメニュー分ずらす） */
+  transform: translateY(-50%);
+  left: max(0px, calc(50% - 700px));
+  width: min(46%, 620px);      /* 人物の大きさ（小さくしたい時はここを減らす） */
+  aspect-ratio: 1400 / 1160;   /* 写真の上から腰まで（約62%）の比率 */
+  background: url('images/hero-bg.jpg') center top / 100% auto no-repeat;
+  /* 写真の四方の端を後ろの背景色になじませる */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 76%, transparent 100%),
+                      linear-gradient(180deg, transparent 0, #000 8%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 76%, transparent 100%),
+                      linear-gradient(180deg, transparent 0, #000 8%, #000 84%, transparent 100%);
+          mask-composite: intersect;
+}
+
+/* 写真の上に重ねる色はなし */
+.hero-overlay { display: none; }
 
 .hero-content { position: relative; z-index: 1; }
 
+/* パソコン：文字は右半分に縦に並べ、左側の顔を見せる */
 .hero-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.6rem;
   max-width: var(--max);
   width: 100%;
   padding: 0 1.4rem;
-  align-items: center;
 }
+.hero-left,
+.hero-right { width: min(500px, 50%); }
 
-.hero-left { text-align: left; }
-.hero-left .hero-avatar { margin: 0 0 .8rem 0; }
-.hero-left .hero-sns { justify-content: flex-start; }
-
+/* 文字は白い半透明カードに載せて、色付きの文字で目立たせる */
+.hero-left,
 .hero-right {
-  background: rgba(0,0,0,.28);
+  background: rgba(255,255,255,.86);
   border-radius: var(--r);
   padding: 1.4rem 1.6rem;
-  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 30px rgba(0,0,0,.18);
+  backdrop-filter: blur(6px);
 }
+.hero-left { text-align: left; }
+.hero-left .hero-yomi  { color: var(--text-mid); text-shadow: none; }
+.hero-left .hero-name  { color: var(--pink-dark); text-shadow: none; }
+.hero-left .hero-name-role { color: var(--text); }
+.hero-left .hero-catch { color: #d9600f; text-shadow: none; font-weight: bold; margin-bottom: 1.2rem; }
+.hero-left .hero-sns { justify-content: flex-start; }
+.hero-left .sns-pill {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+}
+.hero-left .sns-pill:hover { background: var(--pink-dark); border-color: var(--pink-dark); }
+
+.hero-right .hero-prof-table th { color: var(--pink-dark); font-weight: bold; border-bottom-color: var(--border); }
+.hero-right .hero-prof-table td { color: var(--text); border-bottom-color: var(--border); }
+.hero-right .hero-prof-table a { color: var(--pink-dark) !important; font-weight: bold; }
+
+.hero-scroll-arrow { color: var(--pink) !important; }
 
 .hero-prof-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
 .hero-prof-table th {
@@ -1676,9 +1723,26 @@ details[open] .faq-q::after { transform: rotate(45deg); }
   .hero-catch { font-size: 1.05rem; }
 
   /* ヒーロー */
-  .hero-split { grid-template-columns: 1fr; text-align: center; }
+  /* スマホ：写真を横幅いっぱいに上へ表示し、顔の下から文字を始める */
+  .hero {
+    justify-content: flex-start;
+    padding-top: calc(50px + 44vw); /* 顔（あご）より下から文字を開始 */
+  }
+  /* 写真は横幅いっぱい・上から腰まで。下端はぼかし背景になじませる */
+  /* スマホ：写真は横幅の8割で中央上に。四方の端は背景色になじませる */
+  .hero::after {
+    top: 50px;
+    transform: none;
+    left: 10%;
+    width: 80%;
+  }
+  .hero::before {
+    background: linear-gradient(180deg, #a9cbe6 0, #c9dfee 30vw, #b7d58c 50vw, #94c25e 90vw, #82b54c 100%);
+  }
+  .hero-split { align-items: stretch; text-align: center; }
+  .hero-left,
+  .hero-right { width: 100%; }
   .hero-left { text-align: center; }
-  .hero-left .hero-avatar { margin: 0 auto .8rem; }
   .hero-left .hero-sns { justify-content: center; }
 
   /* プロフィール */
@@ -1706,3 +1770,14 @@ details[open] .faq-q::after { transform: rotate(45deg); }
   .section { padding: 3.5rem 1.2rem; }
   .section-title { font-size: 1.4rem; }
 }
+
+/* トップ写真の上でもメニューが読めるよう、最初から白い半透明の帯にして緑系の文字にする */
+#header:not(.scrolled) {
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 14px rgba(0,0,0,.08);
+}
+#header:not(.scrolled) .nav-logo { color: var(--pink-dark); }
+#header:not(.scrolled) .nav-menu a { color: var(--pink-dark); font-weight: bold; }
+#header:not(.scrolled) .nav-menu a:hover { background: var(--pink-light); color: var(--pink); }
+#header:not(.scrolled) .nav-toggle span { background: var(--pink-dark); }
