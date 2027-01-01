@@ -4,16 +4,19 @@
    【色を変えたいときはここだけ編集すればOKです】
    ============================================================ */
 :root {
-  --pink:        #3a9668;   /* メインカラー（グリーン） */
-  --pink-dark:   #2a7450;   /* 濃いグリーン（ホバー時など） */
-  --pink-light:  #e6f5ec;   /* 薄いグリーン（背景など） */
-  --warm-bg:     #f8fdf9;   /* ページ全体の背景 */
-  --warm-alt:    #f0faf3;   /* 交互セクションの背景 */
-  --text:        #1e3228;   /* メインの文字色 */
-  --text-mid:    #4e6b57;   /* 説明文の色 */
-  --text-light:  #7a9a82;   /* 薄い文字（日付など） */
-  --border:      #c5e3cf;   /* ボーダー色 */
-  --shadow:      rgba(40,130,80,.12);
+  --pink:        #1f6f5f;   /* メインカラー（Vol.13の深い緑） */
+  --pink-dark:   #165446;   /* 濃い緑（ホバー時など） */
+  --pink-light:  #e2f2ee;   /* 薄いミント（背景など） */
+  --warm-bg:     #fffdf7;   /* ページ全体の背景 */
+  --warm-alt:    #fdf5dc;   /* 交互セクションの背景 */
+  --text:        #24332f;   /* メインの文字色 */
+  --text-mid:    #52635e;   /* 説明文の色 */
+  --text-light:  #84938e;   /* 薄い文字（日付など） */
+  --border:      #cfe5de;   /* ボーダー色 */
+  --shadow:      rgba(31,111,95,.12);
+  --rose:        #dc5a7a;   /* アクセント（Vol.13のローズピンク） */
+  --rose-light:  #fce8ee;
+  --sun:         #f9cf5a;   /* アクセント（黄色） */
 
   --font: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', 'Yu Gothic', sans-serif;
   --max:  960px;   /* コンテンツの最大幅 */
@@ -137,22 +140,30 @@ a:hover { opacity: .72; }
   isolation: isolate;
 
   /* 写真がない場合はこの色が表示されます */
-  background-color: #f2f8ef;
+  background-color: #fdf5dc;
 }
 
-/* 背景（クリスマス）：images/hero-bg-xmas.jpg（結城駅前のイルミネーション）を大きくぼかして光の玉ボケに＋ピンクのベール
-   ::before … 季節の写真（ぼかし）＋やわらかな色のベール
+/* 背景（2027年お正月・Vol.13カジュアル版の色）：クリーム地に緑・ピンク・黄色の水玉
+   ::before … 背景（クリーム＋水玉）
    ::after  … 本人写真を白いフチの額のように小さく表示
-   季節を変える時は .hero::before の画像（今は hero-bg-xmas.jpg、冬の万年青は hero-bg-winter.jpg）を差し替える */
+   .hero-sheep … 干支の羊のイラスト（index.html の SVG）
+   .hero-kadomatsu … 門松の小さな写真（健康の森の里山イベント）
+   季節を変える時は .hero-sheep / .hero-kadomatsu を消すか差し替える */
 .hero::before {
   content: "";
   position: absolute;
-  inset: -40px;               /* ぼかしで端が白くならないよう少し大きめに */
+  inset: 0;
   z-index: -2;
   background:
-    linear-gradient(160deg, rgba(255,150,200,.22) 0%, rgba(150,120,255,.12) 60%, rgba(255,200,150,.18) 100%),
-    url('images/hero-bg-xmas.jpg') center 40% / cover no-repeat;
-  filter: blur(3px) saturate(1.3) brightness(1.1);
+    radial-gradient(circle at 6% 18%,  var(--rose) 0 26px,  transparent 27px),
+    radial-gradient(circle at 47% 12%, var(--pink) 0 14px,  transparent 15px),
+    radial-gradient(circle at 94% 20%, var(--pink) 0 18px,  transparent 19px),
+    radial-gradient(circle at 97% 72%, var(--sun)  0 30px,  transparent 31px),
+    radial-gradient(circle at 44% 90%, var(--pink) 0 12px,  transparent 13px),
+    radial-gradient(circle at 3% 86%,  var(--sun)  0 18px,  transparent 19px),
+    radial-gradient(circle at 60% 55%, rgba(220,90,122,.10) 0 180px, transparent 181px),
+    radial-gradient(circle at 20% 60%, rgba(31,111,95,.08) 0 260px, transparent 261px),
+    #fdf5dc;
 }
 .hero::after {
   content: "";
@@ -163,10 +174,10 @@ a:hover { opacity: .72; }
   left: calc(25% - min(14%, 190px)); /* 写真は画面左半分の中央に */
   width: min(28%, 380px);      /* 写真の大きさ */
   aspect-ratio: 1400 / 1160;
-  background: #fff url('images/hero-bg.jpg') 45% 0 / 112% auto no-repeat;
+  background: #fff url('images/hero-photo.jpg') center / cover no-repeat;
   border: 7px solid #fff;      /* 白いフチ */
   border-radius: 14px;
-  box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  box-shadow: 0 14px 34px rgba(31,111,95,.28);
 }
 
 /* 写真の上に重ねる色はなし */
@@ -200,7 +211,7 @@ a:hover { opacity: .72; }
 .hero-left .hero-yomi  { color: var(--text-mid); text-shadow: none; }
 .hero-left .hero-name  { color: var(--pink-dark); text-shadow: none; }
 .hero-left .hero-name-role { color: var(--text); }
-.hero-left .hero-catch { color: #d9600f; text-shadow: none; font-weight: bold; margin-bottom: 1.2rem; }
+.hero-left .hero-catch { color: var(--rose); text-shadow: none; font-weight: bold; margin-bottom: 1.2rem; }
 .hero-left .hero-sns { justify-content: flex-start; }
 .hero-left .sns-pill {
   background: var(--pink);
@@ -1060,8 +1071,8 @@ a:hover { opacity: .72; }
 }
 
 @keyframes badge-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(40,130,80,.5); }
-  50%       { box-shadow: 0 0 0 8px rgba(40,130,80,0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(31,111,95,.5); }
+  50%       { box-shadow: 0 0 0 8px rgba(31,111,95,0); }
 }
 
 .members-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
@@ -1376,6 +1387,32 @@ details[open] .faq-q::after { transform: rotate(45deg); }
   font-size: .82rem;
   color: var(--text-mid);
   line-height: 1.7;
+}
+
+/* 実績：小見出し（実現したこと／後押ししてきた取り組み） */
+.results-subtitle {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--pink-dark);
+  margin-top: 2.2rem;
+  padding-left: .7rem;
+  border-left: 5px solid var(--pink);
+}
+.results-subtitle + .results-grid { margin-top: 1rem; }
+
+/* 実績：「実現したこと」の目立つカード */
+.result-card-featured {
+  border: 2px solid var(--pink);
+  border-top-width: 6px;
+  padding: 1.8rem 1.4rem;
+  box-shadow: 0 6px 22px var(--shadow);
+}
+.result-card-featured .result-icon { font-size: 2.6rem; }
+.result-card-featured h3 { font-size: 1.12rem; color: var(--pink-dark); }
+.result-card-featured p { font-size: .9rem; text-align: left; }
+
+@media (max-width: 768px) {
+  .results-grid.results-grid-featured { grid-template-columns: 1fr; }
 }
 
 
@@ -1771,3 +1808,148 @@ details[open] .faq-q::after { transform: rotate(45deg); }
 #header:not(.scrolled) .nav-menu a { color: var(--pink-dark); font-weight: bold; }
 #header:not(.scrolled) .nav-menu a:hover { background: var(--pink-light); color: var(--pink); }
 #header:not(.scrolled) .nav-toggle span { background: var(--pink-dark); }
+
+/* ============================================================
+   トップ：干支の羊と門松の小さな写真（2027年お正月）
+   写真（.hero::after）の右下に羊、左下に門松のポラロイド
+   ============================================================ */
+.hero-sheep {
+  position: absolute;
+  z-index: 0;
+  width: 150px;
+  left: calc(25% + min(14vw, 190px) - 95px);
+  top: calc(50% + 30px + min(11.6vw, 157px) - 80px);
+  text-align: center;
+  pointer-events: none;
+}
+.hero-sheep svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(31,111,95,.18)); }
+.hero-sheep-say {
+  display: inline-block;
+  margin-top: -.3rem;
+  background: #fff;
+  color: var(--rose);
+  border: 2px solid var(--rose);
+  border-radius: 999px;
+  padding: .1rem .7rem;
+  font-size: .72rem;
+  font-weight: bold;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0,0,0,.08);
+}
+.hero-kadomatsu {
+  position: absolute;
+  z-index: 0;
+  width: 132px;
+  margin: 0;
+  left: calc(25% - min(14vw, 190px) - 40px);
+  top: calc(50% + 30px + min(11.6vw, 157px) - 70px);
+  background: #fff;
+  padding: 6px 6px 7px;
+  border-radius: 6px;
+  transform: rotate(5deg);
+  box-shadow: 0 8px 20px rgba(31,111,95,.22);
+}
+.hero-kadomatsu img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+.hero-kadomatsu figcaption {
+  font-size: .6rem;
+  line-height: 1.45;
+  color: var(--text-mid);
+  text-align: center;
+  margin-top: .3rem;
+}
+@media (max-width: 720px) {
+  .hero-sheep { width: 20vw; left: auto; right: 1%; top: calc(66px + 13vw); z-index: 2; }
+  .hero-sheep-say { font-size: .5rem; padding: .05rem .35rem; border-width: 1.5px; margin-left: -8vw; }
+  .hero-kadomatsu { width: 22vw; left: 1.5%; top: calc(66px + 12vw); padding: 4px 4px 5px; transform: rotate(-5deg); z-index: 2; }
+  .hero-kadomatsu figcaption { font-size: .5rem; }
+}
+
+/* ============================================================
+   次のタウンミーティング＋LINE（トップのすぐ下の帯）
+   ============================================================ */
+.next-band { background: var(--pink); color: #fff; padding: 1.1rem 1.4rem; }
+.next-inner {
+  max-width: var(--max); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap;
+}
+.next-label { font-weight: bold; font-size: 1.02rem; margin-bottom: .2rem; }
+.next-label span { font-weight: normal; font-size: .82rem; opacity: .85; margin-left: .5rem; }
+.next-list { list-style: none; font-size: .92rem; line-height: 1.8; }
+.next-list b { color: var(--sun); margin-right: .4rem; }
+.next-none { font-size: .92rem; }
+.next-line {
+  background: #06c755; color: #fff; font-weight: bold; text-align: center;
+  border-radius: 999px; padding: .55rem 1.4rem; line-height: 1.35; font-size: .95rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,.18); white-space: nowrap;
+}
+.next-line small { font-weight: normal; font-size: .72rem; opacity: .9; }
+.next-line:hover { opacity: .9; }
+
+/* ============================================================
+   実績：進み具合の目印／後押ししてきた取り組み（コンパクト一覧）
+   ============================================================ */
+.result-card-featured { position: relative; padding-top: 2.4rem; }
+.status-badge {
+  position: absolute; top: -.75rem; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-size: .78rem; font-weight: bold; color: #fff;
+  padding: .2rem .9rem; border-radius: 999px; box-shadow: 0 3px 8px rgba(0,0,0,.12);
+}
+.status-done { background: var(--rose); }
+.status-work { background: #e8a317; }
+.status-legend { font-size: .78rem; font-weight: normal; color: var(--text-light); margin-left: .6rem; }
+.results-chips {
+  list-style: none; display: flex; flex-wrap: wrap; gap: .5rem .6rem; margin-top: 1rem;
+}
+.results-chips li {
+  background: #fff; border: 1px solid var(--border); border-radius: 999px;
+  padding: .35rem .95rem; font-size: .86rem; color: var(--text);
+}
+
+/* ============================================================
+   折りたたみ（過去のお知らせ・経験・きっかけ）
+   ============================================================ */
+.news-more, .about-more { margin-top: 1.4rem; }
+.news-more > summary, .about-more > summary {
+  cursor: pointer; list-style: none; display: inline-block;
+  color: var(--pink); font-weight: bold; font-size: .95rem;
+  border: 2px solid var(--pink); border-radius: 999px; padding: .4rem 1.2rem;
+  background: #fff;
+}
+.news-more > summary::-webkit-details-marker, .about-more > summary::-webkit-details-marker { display: none; }
+.news-more > summary::after, .about-more > summary::after { content: ' ▼'; font-size: .7rem; }
+.news-more[open] > summary::after, .about-more[open] > summary::after { content: ' ▲'; }
+.news-more > .news-grid, .about-more > .timeline, .about-more > .motivation-timeline { margin-top: 1.2rem; }
+.about-more + .about-more { margin-top: .8rem; }
+.motivation-wrap > .about-more { text-align: left; }
+
+/* ============================================================
+   募集（1つの箱にまとめたもの）
+   ============================================================ */
+.join-box {
+  display: flex; align-items: center; gap: 1.6rem;
+  background: linear-gradient(135deg, var(--rose-light), #fff);
+  border: 2px solid var(--rose); border-radius: var(--r);
+  padding: 1.6rem 1.8rem; box-shadow: 0 4px 18px var(--shadow);
+}
+.join-lead { font-weight: bold; color: var(--rose); font-size: 1.1rem; margin-bottom: .4rem; }
+.join-text p { font-size: .92rem; color: var(--text-mid); line-height: 1.85; }
+.join-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+.join-tags li { background: #fff; border-radius: 999px; padding: .2rem .8rem; font-size: .8rem; border: 1px solid var(--border); }
+.join-btn { white-space: nowrap; flex-shrink: 0; }
+
+/* ポリシー：あわせて取り組むこと（1行） */
+.policy-also {
+  margin-top: 1.4rem; text-align: center; font-size: .9rem; color: var(--text-mid);
+  background: #fff; border-radius: 999px; padding: .6rem 1.2rem; border: 1px solid var(--border);
+}
+.policy-also b { color: var(--pink-dark); margin-right: .8rem; }
+
+@media (max-width: 720px) {
+  .next-inner { flex-direction: column; align-items: stretch; text-align: center; }
+  .next-label span { display: block; margin: .1rem 0 0; }
+  .join-box { flex-direction: column; align-items: stretch; text-align: center; padding: 1.3rem 1.1rem; }
+  .join-tags { justify-content: center; }
+  .policy-also { border-radius: var(--r); }
+  .policy-also b { display: block; margin: 0 0 .2rem; }
+  .status-legend { display: block; margin: .2rem 0 0; }
+}
