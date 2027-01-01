@@ -217,7 +217,7 @@
       <div class="hero-left">
         <p class="hero-yomi">ながつか はなえ</p>
         <h1 class="hero-name">永塚 英恵<span class="hero-name-role">結城市市議会議員</span></h1>
-        <p class="hero-catch">地域から日本を変える。<br>はなちゃん、全力前進！</p>
+        <p class="hero-catch">暮らし守り 未来へ。<span class="hero-catch-sub"><span>地域から日本を変えていく。</span><span>はなちゃん、全力前進！</span></span></p>
         <div class="hero-sns">
           <a href="https://www.youtube.com/@hakkynachannel2894" target="_blank" rel="noopener" class="sns-pill">&#x25B6; YouTube</a>
           <a href="https://x.com/hanafxr" target="_blank" rel="noopener" class="sns-pill">&#x2715; X</a>
@@ -284,6 +284,8 @@
         if (new Date(li.dataset.date + 'T23:59:59') < today) li.remove(); else shown++;
       });
       if (!shown) document.querySelector('.next-none').hidden = false;
+      // お正月の羊と門松は2027年2月1日から自動で消す
+      if (today >= new Date(2027, 1, 1)) document.querySelectorAll(".hero-sheep, .hero-kadomatsu").forEach(function (el) { el.remove(); });
     })();
   </script>
 
@@ -1145,6 +1147,17 @@
         btn.textContent = '送信する →';
       });
     })();
+  </script>
+
+  <!-- スマホで1〜2文字だけ次の行に落ちないよう、日本語を文節で改行する（Google BudouX） -->
+  <script type="module">
+    import { loadDefaultJapaneseParser } from "https://cdn.jsdelivr.net/npm/budoux@0.11.0/+esm";
+    const parser = loadDefaultJapaneseParser();
+    document.querySelectorAll("h1, h2, h3, h4, p, li, td, th, summary, figcaption, blockquote, .event-name, .news-date").forEach(function (el) {
+      if (el.closest("[data-bx]") || el.closest("script, style, form")) return;
+      el.setAttribute("data-bx", "");
+      parser.applyToElement(el);
+    });
   </script>
 
 </body>

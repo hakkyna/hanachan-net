@@ -140,30 +140,25 @@ a:hover { opacity: .72; }
   isolation: isolate;
 
   /* 写真がない場合はこの色が表示されます */
-  background-color: #fdf5dc;
+  background-color: #f4eddf;
 }
 
-/* 背景（2027年お正月・Vol.13カジュアル版の色）：クリーム地に緑・ピンク・黄色の水玉
-   ::before … 背景（クリーム＋水玉）
+/* 背景：結城紬の「十字絣（かすり）」をイメージした模様
+   生成りの地＋細かい織り目＋藍色の十字絣（かすれた切れ目が絣らしさ）
+   ::before … 背景（模様）
    ::after  … 本人写真を白いフチの額のように小さく表示
-   .hero-sheep … 干支の羊のイラスト（index.html の SVG）
-   .hero-kadomatsu … 門松の小さな写真（健康の森の里山イベント）
-   季節を変える時は .hero-sheep / .hero-kadomatsu を消すか差し替える */
+   .hero-sheep … 干支の羊のイラスト（index.html の SVG、2月1日に自動で消える）
+   .hero-kadomatsu … 門松の小さな写真（健康の森の里山イベント、2月1日に自動で消える） */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(circle at 6% 18%,  var(--rose) 0 26px,  transparent 27px),
-    radial-gradient(circle at 47% 12%, var(--pink) 0 14px,  transparent 15px),
-    radial-gradient(circle at 94% 20%, var(--pink) 0 18px,  transparent 19px),
-    radial-gradient(circle at 97% 72%, var(--sun)  0 30px,  transparent 31px),
-    radial-gradient(circle at 44% 90%, var(--pink) 0 12px,  transparent 13px),
-    radial-gradient(circle at 3% 86%,  var(--sun)  0 18px,  transparent 19px),
-    radial-gradient(circle at 60% 55%, rgba(220,90,122,.10) 0 180px, transparent 181px),
-    radial-gradient(circle at 20% 60%, rgba(31,111,95,.08) 0 260px, transparent 261px),
-    #fdf5dc;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='%232d4f72' fill-opacity='.16'%3E%3Crect x='19' y='9' width='4' height='7'/%3E%3Crect x='19' y='17.5' width='4' height='5'/%3E%3Crect x='19' y='26' width='4' height='7' rx='.6'/%3E%3Crect x='9' y='19' width='7' height='4'/%3E%3Crect x='17.5' y='19' width='5' height='4'/%3E%3Crect x='26' y='19' width='7' height='4' rx='.6'/%3E%3Crect x='61' y='51' width='4' height='7'/%3E%3Crect x='61' y='59.5' width='4' height='5'/%3E%3Crect x='61' y='68' width='4' height='7' rx='.6'/%3E%3Crect x='51' y='61' width='7' height='4'/%3E%3Crect x='59.5' y='61' width='5' height='4'/%3E%3Crect x='68' y='61' width='7' height='4' rx='.6'/%3E%3C/g%3E%3Cg fill='%232d4f72' fill-opacity='.08'%3E%3Crect x='60' y='19' width='6' height='4'/%3E%3Crect x='18' y='61' width='6' height='4'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 84px 84px,
+    repeating-linear-gradient(0deg,  rgba(110,90,60,.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(110,90,60,.035) 0 1px, transparent 1px 4px),
+    linear-gradient(165deg, #f8f3e8 0%, #f1e9d8 100%);
 }
 .hero::after {
   content: "";
@@ -1953,3 +1948,25 @@ details[open] .faq-q::after { transform: rotate(45deg); }
   .policy-also b { display: block; margin: 0 0 .2rem; }
   .status-legend { display: block; margin: .2rem 0 0; }
 }
+
+/* 改行をきれいに：見出しは行の長さをそろえ、スマホの長い文章は左寄せ */
+h1, h2, h3, h4, summary, li, figcaption { text-wrap: pretty; }
+.section-title, .results-subtitle, .policy-lead { text-wrap: balance; }
+@media (max-width: 720px) {
+  .join-text p, .policy-card p, .result-card-featured p { text-align: left; }
+}
+
+/* キャッチコピー：大きく「暮らし守り 未来へ。」、下に小さく思い */
+.hero-left .hero-catch { font-size: 1.55rem; line-height: 1.5; font-style: normal; }
+.hero-catch-sub {
+  display: block;
+  margin-top: .35rem;
+  font-size: .95rem;
+  font-weight: bold;
+  color: var(--pink-dark);
+}
+@media (max-width: 720px) {
+  .hero-left .hero-catch { font-size: 1.3rem; }
+  .hero-catch-sub { font-size: .85rem; }
+}
+.hero-catch-sub > span { display: inline-block; }
