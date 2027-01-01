@@ -1404,7 +1404,7 @@ details[open] .faq-q::after { transform: rotate(45deg); }
 }
 .result-card-featured .result-icon { font-size: 2.6rem; }
 .result-card-featured h3 { font-size: 1.12rem; color: var(--pink-dark); }
-.result-card-featured p { font-size: .9rem; text-align: left; }
+.result-card-featured p { font-size: .9rem; text-align: center; }
 
 @media (max-width: 768px) {
   .results-grid.results-grid-featured { grid-template-columns: 1fr; }
@@ -1953,7 +1953,7 @@ details[open] .faq-q::after { transform: rotate(45deg); }
 h1, h2, h3, h4, summary, li, figcaption { text-wrap: pretty; }
 .section-title, .results-subtitle, .policy-lead { text-wrap: balance; }
 @media (max-width: 720px) {
-  .join-text p, .policy-card p, .result-card-featured p { text-align: left; }
+  .hero-prof-table td { font-size: .8rem; }
 }
 
 /* キャッチコピー：大きく「暮らし守り 未来へ。」、下に小さく思い */
@@ -1970,3 +1970,13 @@ h1, h2, h3, h4, summary, li, figcaption { text-wrap: pretty; }
   .hero-catch-sub { font-size: .85rem; }
 }
 .hero-catch-sub > span { display: inline-block; }
+
+/* 改行させたくないひとかたまり（プロフィール表の役職・趣味など） */
+.nb { display: inline-block; white-space: nowrap; }
+/* 文章はできるだけ中央ぞろえ */
+.join-text { text-align: center; }
+.join-tags { justify-content: center; }
+.section-lead { text-align: center; }
+.news-card, .activity-card { text-align: center; }
+.activity-header { justify-content: center; }
+.policy-lead { text-align: center; }
